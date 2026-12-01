@@ -354,15 +354,15 @@ const EXCOM_2526_ROLES: readonly { position: string; tier: BodTier }[] = [
   { position: "Assistant Secretary", tier: "senior" },
   { position: "Treasurer", tier: "senior" },
   { position: "Webmaster", tier: "senior" },
-  { position: "Publicity Head", tier: "senior" },
+  { position: "Public Visibility Head", tier: "senior" },
   { position: "Editorial Head", tier: "senior" },
-  { position: "Media & Design Head", tier: "senior" },
-  { position: "Publicity Team", tier: "junior" },
-  { position: "Publicity Team", tier: "junior" },
+  { position: "Membership Development Head", tier: "senior" },
+  { position: "Public Visibility Team", tier: "junior" },
+  { position: "Public Visibility Team", tier: "junior" },
   { position: "Editorial Team", tier: "junior" },
   { position: "Editorial Team", tier: "junior" },
-  { position: "Media & Design Team", tier: "junior" },
-  { position: "Media & Design Team", tier: "junior" },
+  { position: "Membership Development Team", tier: "junior" },
+  { position: "Membership Development Team", tier: "junior" },
 ];
 
 function buildExCom2526(unit: SocietyId, names: readonly string[]): BodMember[] {

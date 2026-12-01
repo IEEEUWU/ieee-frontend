@@ -84,7 +84,7 @@ export function UnitPeople({
                     <p className="min-h-[2.4em] w-full text-[18px] font-semibold leading-[1.2] text-[#0B1B2B]">
                       {member.name}
                     </p>
-                    <p className="w-full text-[15px] leading-[1.2] text-(--unit-ink)">
+                    <p className="min-h-[2.4em] w-full text-[15px] leading-[1.2] text-(--unit-ink)">
                       {member.role}
                     </p>
                   </div>

@@ -704,9 +704,9 @@ const OFFICER_ROLES = new Set([
   "Webmaster",
 ]);
 const HEAD_ROLES = new Set([
-  "Publicity Head",
+  "Public Visibility Head",
   "Editorial Head",
-  "Media & Design Head",
+  "Membership Development Head",
 ]);
 
 function chunkIntoRows<T>(items: T[], size: number): T[][] {
