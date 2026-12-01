@@ -1,36 +1,16 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { type Member } from "./data";
+import { bodTermGroups, type Member } from "./data";
 import { SectionHeading } from "./heading";
 import { UnitExCom } from "@/components/sections/unit/excom";
 import { UnitPeople } from "@/components/sections/unit/people";
-import {
-  INITIAL_BOD_TERMS,
-  INITIAL_UNITS,
-  type BodMember,
-} from "@/lib/srs-data";
-
-function bodToMember(m: BodMember): Member {
-  return {
-    name: m.name,
-    role: m.position,
-    email: m.email,
-  };
-}
-
-function chunkIntoRows<T>(items: T[], size: number): T[][] {
-  const rows: T[][] = [];
-  for (let i = 0; i < items.length; i += size) {
-    rows.push(items.slice(i, i + size));
-  }
-  return rows;
-}
+import { INITIAL_BOD_TERMS, INITIAL_UNITS } from "@/lib/srs-data";
 
 /**
  * Executive committee for the IEEE Student Branch (sb):
  * Renders confirmed branch advisors followed by `UnitExCom` with the active
- * and archived terms selector and Senior / Junior committee tier switcher.
+ * and archived terms selector and hierarchical committee groups.
  */
 export function LandingCommittee() {
   const sbUnit = INITIAL_UNITS.find((u) => u.id === "sb");
@@ -39,59 +19,21 @@ export function LandingCommittee() {
       name: a.name,
       role: a.designation,
       email: `${a.name.split(" ").pop()?.toLowerCase() ?? "advisor"}@ieeeuwu.org`,
+      imageUrl: a.imageUrl,
     })) ?? [];
 
   const currentBodTerm = INITIAL_BOD_TERMS.find(
     (t) => t.unitId === "sb" && t.state === "current",
   );
-  const currentSeniorMembers =
-    currentBodTerm?.members.filter((m) => m.tier === "senior") ?? [];
-  const currentJuniorMembers =
-    currentBodTerm?.members.filter((m) => m.tier === "junior") ?? [];
-
-  const currentSeniorGroups =
-    currentSeniorMembers.length > 0
-      ? [
-          {
-            label: "SENIOR EXECUTIVE COMMITTEE",
-            rows: chunkIntoRows(currentSeniorMembers.map(bodToMember), 3),
-          },
-        ]
-      : [];
-
-  const currentJuniorGroups =
-    currentJuniorMembers.length > 0
-      ? [
-          {
-            label: "JUNIOR COMMITTEE & ASSOCIATES",
-            rows: chunkIntoRows(currentJuniorMembers.map(bodToMember), 3),
-          },
-        ]
-      : [];
+  const { seniorGroups: currentSeniorGroups, juniorGroups: currentJuniorGroups } =
+    bodTermGroups(currentBodTerm?.members ?? []);
 
   const pastTerms = INITIAL_BOD_TERMS.filter(
     (t) => t.unitId === "sb" && t.state === "past",
   ).map((t) => ({
     id: t.id,
     label: t.termLabel,
-    seniorGroups: [
-      {
-        label: "SENIOR EXECUTIVE COMMITTEE",
-        rows: chunkIntoRows(
-          t.members.filter((m) => m.tier === "senior").map(bodToMember),
-          3,
-        ),
-      },
-    ],
-    juniorGroups: [
-      {
-        label: "JUNIOR COMMITTEE & ASSOCIATES",
-        rows: chunkIntoRows(
-          t.members.filter((m) => m.tier === "junior").map(bodToMember),
-          3,
-        ),
-      },
-    ],
+    ...bodTermGroups(t.members),
   }));
 
   return (

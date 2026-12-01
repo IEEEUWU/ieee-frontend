@@ -12,6 +12,7 @@ import {
   XLogo,
 } from "@phosphor-icons/react/ssr";
 import type { Icon } from "@phosphor-icons/react";
+import type { BodMember } from "@/lib/srs-data";
 
 /**
  * Primary navigation. Hrefs are root-absolute so the shared nav works from
@@ -692,7 +693,90 @@ export type Member = {
   name: string;
   role: string;
   email: string;
+  imageUrl?: string;
 };
+
+const LEADERSHIP_ROLES = new Set(["Chairperson", "Vice Chairperson"]);
+const OFFICER_ROLES = new Set([
+  "Secretary",
+  "Assistant Secretary",
+  "Treasurer",
+  "Webmaster",
+]);
+const HEAD_ROLES = new Set([
+  "Publicity Head",
+  "Editorial Head",
+  "Media & Design Head",
+]);
+
+function chunkIntoRows<T>(items: T[], size: number): T[][] {
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += size) {
+    rows.push(items.slice(i, i + size));
+  }
+  return rows;
+}
+
+/** Group BOD members into hierarchical display sections (or 2-tier fallback for archived terms). */
+export function bodTermGroups(members: readonly BodMember[]) {
+  const sorted = [...members].sort((a, b) => a.displayOrder - b.displayOrder);
+  const toMember = (m: BodMember): Member => ({
+    name: m.name,
+    role: m.position,
+    email: m.email,
+    imageUrl: m.imageUrl,
+  });
+  const senior = sorted.filter((m) => m.tier === "senior").map(toMember);
+  const junior = sorted.filter((m) => m.tier === "junior").map(toMember);
+
+  const hasStructuredHierarchy =
+    senior.some((m) => HEAD_ROLES.has(m.role)) &&
+    senior.every(
+      (m) =>
+        LEADERSHIP_ROLES.has(m.role) ||
+        OFFICER_ROLES.has(m.role) ||
+        HEAD_ROLES.has(m.role),
+    );
+
+  const seniorGroups = hasStructuredHierarchy
+    ? [
+        {
+          label: "LEADERSHIP",
+          narrow: false,
+          rows: senior
+            .filter((m) => LEADERSHIP_ROLES.has(m.role))
+            .map((m) => [m]),
+        },
+        {
+          label: "EXECUTIVE OFFICERS",
+          narrow: false,
+          rows: [senior.filter((m) => OFFICER_ROLES.has(m.role))],
+        },
+        {
+          label: "TEAM HEADS",
+          narrow: false,
+          rows: [senior.filter((m) => HEAD_ROLES.has(m.role))],
+        },
+      ].filter((g) => g.rows.some((r) => r.length > 0))
+    : senior.length > 0
+      ? [{ label: "SENIOR EXECUTIVE COMMITTEE", rows: chunkIntoRows(senior, 3) }]
+      : [];
+
+  const juniorGroups =
+    junior.length > 0
+      ? [
+          {
+            label: hasStructuredHierarchy
+              ? "TEAM MEMBERS"
+              : "JUNIOR COMMITTEE & ASSOCIATES",
+            narrow: hasStructuredHierarchy,
+            rows: hasStructuredHierarchy ? [junior] : chunkIntoRows(junior, 3),
+          },
+        ]
+      : [];
+
+  return { seniorGroups, juniorGroups };
+}
 
 /**
  * Committee member shorthand. The branch addresses every member at

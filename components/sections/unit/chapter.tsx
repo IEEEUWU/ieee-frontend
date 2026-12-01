@@ -31,28 +31,8 @@ import {
   DEMO_TERMS,
   DEMO_UPCOMING,
 } from "./demo-data";
-import {
-  INITIAL_BOD_TERMS,
-  INITIAL_UNITS,
-  type BodMember,
-} from "@/lib/srs-data";
-import { type Member } from "@/components/sections/landing/data";
-
-function bodToMember(m: BodMember): Member {
-  return {
-    name: m.name,
-    role: m.position,
-    email: m.email,
-  };
-}
-
-function chunkIntoRows<T>(items: T[], size: number): T[][] {
-  const rows: T[][] = [];
-  for (let i = 0; i < items.length; i += size) {
-    rows.push(items.slice(i, i + size));
-  }
-  return rows;
-}
+import { INITIAL_BOD_TERMS, INITIAL_UNITS } from "@/lib/srs-data";
+import { bodTermGroups, type Member } from "@/components/sections/landing/data";
 
 /**
  * The shared calendar's tag per society, so a chapter page lists exactly the
@@ -117,36 +97,19 @@ export function ChapterPage({
       name: a.name,
       role: a.designation,
       email: `${a.name.split(" ").pop()?.toLowerCase() ?? "advisor"}@ieeeuwu.org`,
+      imageUrl: a.imageUrl,
     })) ?? [];
   const advisors = srsAdvisors.length > 0 ? srsAdvisors : DEMO_ADVISORS[unit.id];
 
   const currentBodTerm = INITIAL_BOD_TERMS.find(
     (t) => t.unitId === unit.id && t.state === "current",
   );
-  const currentSeniorMembers =
-    currentBodTerm?.members.filter((m) => m.tier === "senior") ?? [];
-  const currentJuniorMembers =
-    currentBodTerm?.members.filter((m) => m.tier === "junior") ?? [];
-
+  const current = currentBodTerm ? bodTermGroups(currentBodTerm.members) : null;
   const currentSeniorGroups =
-    currentSeniorMembers.length > 0
-      ? [
-          {
-            label: "SENIOR EXECUTIVE COMMITTEE",
-            rows: chunkIntoRows(currentSeniorMembers.map(bodToMember), 3),
-          },
-        ]
+    current && current.seniorGroups.length > 0
+      ? current.seniorGroups
       : DEMO_EXCOM[unit.id];
-
-  const currentJuniorGroups =
-    currentJuniorMembers.length > 0
-      ? [
-          {
-            label: "JUNIOR COMMITTEE & ASSOCIATES",
-            rows: chunkIntoRows(currentJuniorMembers.map(bodToMember), 3),
-          },
-        ]
-      : [];
+  const currentJuniorGroups = current?.juniorGroups ?? [];
 
   const pastBodTerms = INITIAL_BOD_TERMS.filter(
     (t) => t.unitId === unit.id && t.state === "past",
@@ -156,24 +119,7 @@ export function ChapterPage({
       ? pastBodTerms.map((t) => ({
           id: t.id,
           label: t.termLabel,
-          seniorGroups: [
-            {
-              label: "SENIOR EXECUTIVE COMMITTEE",
-              rows: chunkIntoRows(
-                t.members.filter((m) => m.tier === "senior").map(bodToMember),
-                3,
-              ),
-            },
-          ],
-          juniorGroups: [
-            {
-              label: "JUNIOR COMMITTEE & ASSOCIATES",
-              rows: chunkIntoRows(
-                t.members.filter((m) => m.tier === "junior").map(bodToMember),
-                3,
-              ),
-            },
-          ],
+          ...bodTermGroups(t.members),
         }))
       : DEMO_TERMS;
 
