@@ -62,7 +62,7 @@ export function UnitPeople({
           {group.rows.map((row, rowIndex) => (
             <div
               key={`${group.label ?? "members"}-${rowIndex}`}
-              className={`flex w-full flex-row flex-wrap items-start justify-center gap-5 ${
+              className={`flex w-full flex-row flex-wrap items-stretch justify-center gap-5 ${
                 group.narrow ? "max-w-190" : "max-w-full"
               }`}
             >
@@ -71,24 +71,24 @@ export function UnitPeople({
                   key={`${member.role}-${memberIndex}`}
                   className={`${BORDER_CARD} flex w-[calc(100%-1rem)] max-w-[260px] sm:w-60 shrink-0 flex-col items-start gap-4 rounded-3xl bg-white px-3 pb-5 pt-3`}
                 >
-                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#F7F9FB]">
                     <Image
-                      src={COMMITTEE_PHOTO}
-                      alt=""
+                      src={member.imageUrl || COMMITTEE_PHOTO}
+                      alt={member.name}
                       fill
                       sizes="240px"
-                      className="object-cover object-center"
+                      className="object-cover object-[50%_15%]"
                     />
                   </div>
-                  <div className="flex w-full flex-col items-start gap-1 px-2">
-                    <p className="w-full text-[18px] font-semibold text-[#0B1B2B]">
+                  <div className="flex w-full flex-1 flex-col items-start gap-1 px-2">
+                    <p className="min-h-[2.4em] w-full text-[18px] font-semibold leading-[1.2] text-[#0B1B2B]">
                       {member.name}
                     </p>
-                    <p className="w-full text-[15px] text-(--unit-ink)">
+                    <p className="w-full text-[15px] leading-[1.2] text-(--unit-ink)">
                       {member.role}
                     </p>
                   </div>
-                  <div className="flex w-full flex-row items-center gap-2 px-2">
+                  <div className="mt-auto flex w-full flex-row items-center gap-2 px-2">
                     {MEMBER_SOCIALS.map((social) => {
                       const Icon = social.icon;
                       return (

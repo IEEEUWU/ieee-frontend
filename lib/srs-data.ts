@@ -332,6 +332,7 @@ function makeMember(
   tier: BodTier,
   order: number,
   unitPrefix?: string,
+  imageUrl = "/photos/committee-placeholder.jpg",
 ): BodMember {
   const surname = name.split(" ").pop()?.toLowerCase() ?? "member";
   const domain = unitPrefix ? `${unitPrefix}.ieeeuwu.org` : "ieeeuwu.org";
@@ -341,9 +342,46 @@ function makeMember(
     position,
     tier,
     displayOrder: order,
-    imageUrl: "/photos/committee-placeholder.jpg",
+    imageUrl,
     email: `${surname}@${domain}`,
   };
+}
+
+const EXCOM_2526_ROLES: readonly { position: string; tier: BodTier }[] = [
+  { position: "Chairperson", tier: "senior" },
+  { position: "Vice Chairperson", tier: "senior" },
+  { position: "Secretary", tier: "senior" },
+  { position: "Assistant Secretary", tier: "senior" },
+  { position: "Treasurer", tier: "senior" },
+  { position: "Webmaster", tier: "senior" },
+  { position: "Publicity Head", tier: "senior" },
+  { position: "Editorial Head", tier: "senior" },
+  { position: "Media & Design Head", tier: "senior" },
+  { position: "Publicity Team", tier: "junior" },
+  { position: "Publicity Team", tier: "junior" },
+  { position: "Editorial Team", tier: "junior" },
+  { position: "Editorial Team", tier: "junior" },
+  { position: "Media & Design Team", tier: "junior" },
+  { position: "Media & Design Team", tier: "junior" },
+];
+
+function buildExCom2526(unit: SocietyId, names: readonly string[]): BodMember[] {
+  return names.map((name, idx) => {
+    const { position, tier } = EXCOM_2526_ROLES[idx];
+    const slug = name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    return makeMember(
+      `${unit}-curr-${idx + 1}`,
+      name,
+      position,
+      tier,
+      idx + 1,
+      unit,
+      `/photos/excom/${unit}/${slug}.webp`,
+    );
+  });
 }
 
 export const INITIAL_BOD_TERMS: BodTerm[] = [
@@ -356,25 +394,23 @@ export const INITIAL_BOD_TERMS: BodTerm[] = [
     endDate: "2026-02-28",
     state: "current",
     isPublished: true,
-    members: [
-      // Senior Tier
-      makeMember("cs-curr-s1", "D. Amarasinghe", "Chairperson", "senior", 1, "cs"),
-      makeMember("cs-curr-s2", "H. Wickrama", "Vice Chairperson", "senior", 2, "cs"),
-      makeMember("cs-curr-s3", "N. Gunasekara", "Secretary", "senior", 3, "cs"),
-      makeMember("cs-curr-s4", "S. Rathnayake", "Assistant Secretary", "senior", 4, "cs"),
-      makeMember("cs-curr-s5", "P. Herath", "Treasurer", "senior", 5, "cs"),
-      makeMember("cs-curr-s6", "S. Weerathunga", "Webmaster", "senior", 6, "cs"),
-      makeMember("cs-curr-s7", "M. Silva", "Media & Design Head", "senior", 7, "cs"),
-      makeMember("cs-curr-s8", "T. Bandara", "Publicity Head", "senior", 8, "cs"),
-      makeMember("cs-curr-s9", "R. Abeysekara", "Editorial Head", "senior", 9, "cs"),
-      // Junior Tier
-      makeMember("cs-curr-j1", "A. Gunathilaka", "Junior Coordinator", "junior", 10, "cs"),
-      makeMember("cs-curr-j2", "N. Perera", "Assistant Webmaster", "junior", 11, "cs"),
-      makeMember("cs-curr-j3", "K. Kasthuri", "Media Team Associate", "junior", 12, "cs"),
-      makeMember("cs-curr-j4", "W. Fernando", "Publicity Associate", "junior", 13, "cs"),
-      makeMember("cs-curr-j5", "G. Gunawardena", "Logistics Associate", "junior", 14, "cs"),
-      makeMember("cs-curr-j6", "L. Jayasuriya", "Tech Associate", "junior", 15, "cs"),
-    ],
+    members: buildExCom2526("cs", [
+      "Nayana Neranjana",
+      "Nilesh Theekshana Peiris",
+      "Samudi Himansha",
+      "Manavi Manodya Magedara",
+      "Chamal Lakshan",
+      "Gehan Chamika",
+      "Tharaka Dananjaya",
+      "Pasindu Mihikalpa",
+      "Sayuru Malshan",
+      "Hirusha Suhan",
+      "Heshani Dasanayaka",
+      "Sandaruwi Dehani Siyapathi",
+      "Binushi Nayanathara",
+      "Bavanuja Kamalakkannan",
+      "Warnitha Sankalpa Mallika",
+    ]),
   },
   {
     id: "term-cs-2024-2025",
@@ -417,17 +453,23 @@ export const INITIAL_BOD_TERMS: BodTerm[] = [
     endDate: "2026-02-28",
     state: "current",
     isPublished: true,
-    members: [
-      makeMember("sb-curr-s1", "Kavindu Dimal", "Chairperson", "senior", 1, "sb"),
-      makeMember("sb-curr-s2", "Sachintha Dilshan", "Vice Chairperson", "senior", 2, "sb"),
-      makeMember("sb-curr-s3", "Nadeesha Gunasekara", "Secretary", "senior", 3, "sb"),
-      makeMember("sb-curr-s4", "Dulanjalee Herath", "Assistant Secretary", "senior", 4, "sb"),
-      makeMember("sb-curr-s5", "Tharaka Bandara", "Treasurer", "senior", 5, "sb"),
-      makeMember("sb-curr-s6", "Praveen Jayasinghe", "Webmaster", "senior", 6, "sb"),
-      makeMember("sb-curr-j1", "Amasha Wijesuriya", "Junior Branch Rep", "junior", 7, "sb"),
-      makeMember("sb-curr-j2", "Binura Fernando", "Assistant Webmaster", "junior", 8, "sb"),
-      makeMember("sb-curr-j3", "Chamath De Silva", "Junior Logistics Officer", "junior", 9, "sb"),
-    ],
+    members: buildExCom2526("sb", [
+      "Gihan Lahiru",
+      "Kavindu Dimal",
+      "Dinithi Tharindya",
+      "Irudini Nawoda",
+      "Mohomed Nazik",
+      "Sanjeewa Liyanage",
+      "Pubudu Harshana",
+      "Pawani Attanayake",
+      "Tharul Dulkith Wijayarathna",
+      "Thimira Theekshana",
+      "Himal Udayanga",
+      "Nethmini Dhananjana Peiris",
+      "Maneesha Demini",
+      "Isuru Chathuranga",
+      "Tharindu Isanka Anupama",
+    ]),
   },
   {
     id: "term-sb-2024-2025",
@@ -453,14 +495,23 @@ export const INITIAL_BOD_TERMS: BodTerm[] = [
     endDate: "2026-02-28",
     state: "current",
     isPublished: true,
-    members: [
-      makeMember("ias-curr-s1", "A. Rajapaksa", "Chairperson", "senior", 1, "ias"),
-      makeMember("ias-curr-s2", "P. Senanayake", "Vice Chairperson", "senior", 2, "ias"),
-      makeMember("ias-curr-s3", "K. Dissanayake", "Secretary", "senior", 3, "ias"),
-      makeMember("ias-curr-s4", "M. Bandara", "Treasurer", "senior", 4, "ias"),
-      makeMember("ias-curr-j1", "W. Ranasinghe", "Junior Technical Lead", "junior", 5, "ias"),
-      makeMember("ias-curr-j2", "H. Gunawardena", "Junior Industry Liaison", "junior", 6, "ias"),
-    ],
+    members: buildExCom2526("ias", [
+      "Nadum Nimsara",
+      "Navod Teshan Yashintha",
+      "Hansika Parami",
+      "Malshi Navodya",
+      "Naveen Madhawa",
+      "Ravindu Tharusha",
+      "Manula Chandupa",
+      "Dinedha Ranathunga",
+      "Sathruwan Swarnahansa",
+      "Heshani Madhushika",
+      "Dileepa Priyasad",
+      "Rashmini Udari Rajapaksha",
+      "Thakshila Sandeepani",
+      "Omindu Sandew",
+      "Sandun Saranga",
+    ]),
   },
 
   // RAS Terms
@@ -472,14 +523,23 @@ export const INITIAL_BOD_TERMS: BodTerm[] = [
     endDate: "2026-02-28",
     state: "current",
     isPublished: true,
-    members: [
-      makeMember("ras-curr-s1", "V. Jayasuriya", "Chairperson", "senior", 1, "ras"),
-      makeMember("ras-curr-s2", "A. Weerathunga", "Vice Chairperson", "senior", 2, "ras"),
-      makeMember("ras-curr-s3", "C. Bandaranayake", "Secretary", "senior", 3, "ras"),
-      makeMember("ras-curr-s4", "N. Kumara", "Treasurer", "senior", 4, "ras"),
-      makeMember("ras-curr-j1", "E. Mendis", "Junior Robotics Lead", "junior", 5, "ras"),
-      makeMember("ras-curr-j2", "L. Wijeratne", "Junior Embedded Officer", "junior", 6, "ras"),
-    ],
+    members: buildExCom2526("ras", [
+      "Darshana Vimukthi",
+      "Uditha Eranga",
+      "Malmi Sahanya",
+      "Chamudi Dewmini Dissanayaka",
+      "Ishan Lakshitha",
+      "Nusara Nuwanupul",
+      "Wiswa Induranga",
+      "Deshani Hansika",
+      "Lakindu Thihan",
+      "Tharindu Dasun",
+      "Hiran Anjana",
+      "Irushi Prabodhya",
+      "Sachini Wijekoon",
+      "Chanidu Kaushika",
+      "Yasith Shamal Karalliyadda",
+    ]),
   },
 
   // WIE Terms
@@ -491,14 +551,23 @@ export const INITIAL_BOD_TERMS: BodTerm[] = [
     endDate: "2026-02-28",
     state: "current",
     isPublished: true,
-    members: [
-      makeMember("wie-curr-s1", "A. Wijesinghe", "Chairperson", "senior", 1, "wie"),
-      makeMember("wie-curr-s2", "T. Mudalige", "Vice Chairperson", "senior", 2, "wie"),
-      makeMember("wie-curr-s3", "S. Kulatunga", "Secretary", "senior", 3, "wie"),
-      makeMember("wie-curr-s4", "K. Weerasinghe", "Treasurer", "senior", 4, "wie"),
-      makeMember("wie-curr-j1", "Y. Eheliyagoda", "Junior Outreach Coordinator", "junior", 5, "wie"),
-      makeMember("wie-curr-j2", "B. Rathnayake", "Junior Associate", "junior", 6, "wie"),
-    ],
+    members: buildExCom2526("wie", [
+      "Ishini Dissanayaka",
+      "Asha Janeshwari",
+      "Chamandi Chandrasiri",
+      "Himaya Nethmini Wijesiri",
+      "Lenmini Somaratne",
+      "Naduni Jayathilake",
+      "Sachini Tharushika",
+      "Mathangey Shanmugalingam",
+      "Ronali Ranasinghe",
+      "Pamithi Wijekulathilake",
+      "Dhanushka Samithanjani",
+      "Sanduni Ayeshika",
+      "Siluni Imadya Wijesinghe",
+      "Thushara Nethmini Dasanayaka",
+      "Ruwanee Thakshila Rathnayaka",
+    ]),
   },
 ];
 
