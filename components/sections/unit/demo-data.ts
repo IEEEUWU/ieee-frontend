@@ -195,19 +195,17 @@ export const DEMO_EXCOM: Record<SocietyId, readonly MemberGroup[]> = {
 };
 
 /**
- * A demo session schedule only for units the shared calendar does not cover:
- * CS, RAS and WIE already have their published rows in `EVENTS`, and nothing
- * here is ever allowed to compete with them. The cover is the branch's CC0
- * stock, decorative.
+ * Fallback placeholder schedule when a unit has no rows in `EVENTS`.
+ * Covers are decorative CC0 stock from `/photos`.
  */
 export const DEMO_UPCOMING: Partial<Record<SocietyId, readonly DemoEvent[]>> = {
   ias: [
     {
       day: "14",
       month: "NOV",
-      title: "Industrial Automation Hands-On",
+      title: "Placeholder Tech Session (Demo)",
       description:
-        "A practical session on PLCs and control loops with the Industry Applications Society.",
+        "Sample upcoming session entry for the Industry Applications Society preview.",
       tag: "Industry Applications Society",
       cover: "/photos/events/plc-panel.jpg",
     },
@@ -217,7 +215,7 @@ export const DEMO_UPCOMING: Partial<Record<SocietyId, readonly DemoEvent[]>> = {
 /**
  * Sample archive entries so the past-events tab can be reviewed filled.
  * Covers wear the branch's CC0 stock (see `lib/photos.ts`) — decorative
- * imagery, claiming nothing documentary about invented events.
+ * imagery, claiming nothing documentary about placeholder events.
  */
 export const DEMO_PAST_EVENTS: Record<
   SocietyId,
@@ -228,27 +226,27 @@ export const DEMO_PAST_EVENTS: Record<
     {
       day: "12",
       month: "SEP",
-      title: "Hello World Night",
+      title: "Sample Workshop 01 (Demo)",
       description:
-        "An evening of beginner programming drills and pairing for new members.",
+        "Placeholder archive entry for a Computer Society coding session.",
       tag: "Computer Society",
       cover: "/photos/events/hack-night.jpg",
     },
     {
       day: "18",
       month: "APR",
-      title: "Capture the Flag",
+      title: "Placeholder Security Lab (Demo)",
       description:
-        "A beginner-friendly security CTF: web, crypto and forensics challenges.",
+        "Sample past event description for layout preview in the Computer Society archive.",
       tag: "Computer Society",
       cover: "/photos/events/vision-code.jpg",
     },
     {
       day: "28",
       month: "FEB",
-      title: "Open Source Day",
+      title: "Sample Community Session (Demo)",
       description:
-        "First contributions to open source projects, mentored by chapter members.",
+        "Placeholder past event entry illustrating a collaborative Computer Society meetup.",
       tag: "Computer Society",
       cover: "/photos/events/cv-clinic.jpg",
     },
@@ -257,27 +255,27 @@ export const DEMO_PAST_EVENTS: Record<
     {
       day: "05",
       month: "SEP",
-      title: "Industrial Visit",
+      title: "Sample Field Tour (Demo)",
       description:
-        "A guided visit to a regional plant, tracing process control from intake to dispatch.",
+        "Placeholder archive entry for an Industry Applications Society site activity.",
       tag: "Industry Applications Society",
       cover: "/photos/control-panel.jpg",
     },
     {
       day: "20",
       month: "MAR",
-      title: "Power Systems Seminar",
+      title: "Placeholder Technical Seminar (Demo)",
       description:
-        "A technical seminar on distribution networks and load flow, led with faculty.",
+        "Sample past event description for layout preview in the Industry Applications Society archive.",
       tag: "Industry Applications Society",
       cover: "/photos/liquid-crystal.jpg",
     },
     {
       day: "14",
       month: "FEB",
-      title: "Process Engineering Workshop",
+      title: "Sample Engineering Workshop (Demo)",
       description:
-        "Hands-on instrumentation and control-loop tuning for final-year projects.",
+        "Placeholder past event entry for an Industry Applications Society technical session.",
       tag: "Industry Applications Society",
       cover: "/photos/robotics-arm.jpg",
     },
@@ -286,27 +284,27 @@ export const DEMO_PAST_EVENTS: Record<
     {
       day: "19",
       month: "SEP",
-      title: "Line Follower Workshop",
+      title: "Sample Robotics Workshop (Demo)",
       description:
-        "Build and tune a line-following robot from chassis to PID in one afternoon.",
+        "Placeholder archive entry for a Robotics and Automation Society lab session.",
       tag: "RAS",
       cover: "/photos/events/ros-robot.jpg",
     },
     {
       day: "10",
       month: "JAN",
-      title: "Autonomous Bootcamp",
+      title: "Placeholder Hardware Session (Demo)",
       description:
-        "A weekend bootcamp on sensors, perception and navigation for mobile robots.",
+        "Sample past event description for layout preview in the RAS archive.",
       tag: "RAS",
       cover: "/photos/robotics-arm.jpg",
     },
     {
       day: "06",
       month: "DEC",
-      title: "RoboRace Finale",
+      title: "Sample Annual Challenge (Demo)",
       description:
-        "The season's closing race: head-to-head elimination on the chapter's track.",
+        "Placeholder past event entry representing a Robotics and Automation Society showcase.",
       tag: "RAS",
       cover: "/photos/control-panel.jpg",
     },
@@ -315,27 +313,27 @@ export const DEMO_PAST_EVENTS: Record<
     {
       day: "27",
       month: "SEP",
-      title: "STEM Outreach Day",
+      title: "Sample Outreach Session (Demo)",
       description:
-        "Hands-on science sessions for school students, run by the affinity group.",
+        "Placeholder archive entry for a Women in Engineering affinity group activity.",
       tag: "WIE",
       cover: "/photos/events/cv-clinic.jpg",
     },
     {
       day: "15",
       month: "MAR",
-      title: "CV & Interview Clinic",
+      title: "Sample Career Clinic (Demo)",
       description:
-        "Resume reviews and mock interviews with engineers from industry.",
+        "Sample past event description for layout preview in the WIE archive.",
       tag: "WIE",
       cover: "/photos/events/vision-code.jpg",
     },
     {
       day: "08",
       month: "MAR",
-      title: "She Leads Summit",
+      title: "Placeholder Mentoring Forum (Demo)",
       description:
-        "A day of talks and mentoring celebrating women in engineering.",
+        "Placeholder past event entry celebrating Women in Engineering chapter activities.",
       tag: "WIE",
       cover: "/photos/events/hack-night.jpg",
     },
