@@ -137,29 +137,28 @@ export type EventMilestone = {
  */
 export const EVENTS = [
   {
-    slug: "impetus-2026",
-    day: "27",
-    month: "MAY",
-    title: "IMPETUS 2026",
+    slug: "sample-branch-event",
+    day: "15",
+    month: "JAN",
+    title: "Sample Branch Showcase (Demo)",
     description:
-      "International Conference on Computing, Engineering, and Technology: Humanity First — Steering Innovation for Ethical Impact.",
+      "Placeholder branch-wide showcase featuring sample project demos, overview talks, and networking sessions.",
     tag: "IEEE Student Branch",
     cover: "/photos/events/hack-night.jpg",
-    time: "08:30 – 17:30",
+    time: "09:00 – 17:00",
     venue: {
       mode: "hybrid",
-      place: "Uva Wellassa University, Badulla, Sri Lanka",
+      place: "Sample Hall (TBA)",
     },
     collaboration: {
-      name: "Faculty of Applied Sciences, UWU",
+      name: "Sample Partner Organization (Demo)",
       kind: "external",
       description:
-        "Hosted by Uva Wellassa University of Sri Lanka and organized by the Faculty of Applied Sciences in collaboration with the IEEE UWU Student Branch. Inviting research papers from academics, researchers, and undergraduates across diverse disciplines.",
+        "Placeholder collaboration description for a sample partner organization supporting this demonstration event.",
     },
     sponsors: [
-      "IEEE Sri Lanka Section",
-      "Faculty of Applied Sciences, UWU",
-      "Uva Wellassa University",
+      "Sample Sponsor A (Placeholder)",
+      "Sample Partner B (Placeholder)",
     ],
     gallery: [
       "/photos/events/hack-night.jpg",
@@ -167,102 +166,81 @@ export const EVENTS = [
       "/photos/control-panel.jpg",
     ],
     speaker: {
-      name: "Prof. K. W. S. N. Kumari",
-      title: "Conference Coordinator",
+      name: "Sample Speaker",
+      title: "Guest Speaker (TBA)",
       photo: "/photos/committee-placeholder.jpg",
-      bio: "Professor in Applied Sciences leading research coordination for IMPETUS 2026, fostering an interdisciplinary academic culture and ethical technological innovation.",
+      bio: "Placeholder speaker biography for the sample branch showcase event. Details will be updated when an official session is announced.",
     },
     feedbacks: [
       {
         quote:
-          "IMPETUS provides an essential platform for academics, researchers, and undergraduates across diverse engineering and computing disciplines to present peer-reviewed findings.",
-        name: "Ms. R. P. Abeywardhana",
-        role: "Conference Secretary",
+          "Placeholder quote from an earlier sample showcase session highlighting hands-on demonstrations and Q&A.",
+        name: "Sample Attendee 1",
+        role: "Sample Student Participant",
       },
       {
         quote:
-          "A transformative research gathering bridging academic research and real-world ethical technology implementations.",
-        name: "Prof. K. W. S. N. Kumari",
-        role: "Conference Coordinator",
+          "Sample feedback entry demonstrating how participant testimonials appear on the event preview page.",
+        name: "Sample Attendee 2",
+        role: "Sample Volunteer",
       },
     ],
     timeline: [
       {
-        date: "FEB 06",
-        title: "Call For Papers Opens",
+        date: "DEC 15",
+        title: "Sample Registration Opens",
         description:
-          "Call for papers announcement and manuscript submission portal opens.",
+          "Placeholder milestone for initial participant registration opening.",
         status: "completed",
       },
       {
-        date: "APR 02",
-        title: "Full Paper Submission Deadline",
+        date: "JAN 05",
+        title: "Sample Schedule Published",
         description:
-          "Final deadline for submitting full research papers across all conference tracks.",
-        status: "completed",
-      },
-      {
-        date: "MAY 02",
-        title: "Early-Bird Registration Opens & Author Notification",
-        description:
-          "Peer review results released to authors; early-bird registration window opens.",
-        status: "completed",
-      },
-      {
-        date: "MAY 10",
-        title: "Camera-Ready & Early-Bird Deadline",
-        description:
-          "Camera-ready submission deadline and early-bird registration cut-off.",
-        status: "completed",
-      },
-      {
-        date: "MAY 11",
-        title: "Regular Registration Opens",
-        description: "Standard delegate and attendee registration window opens.",
+          "Placeholder milestone for releasing the demo session schedule.",
         status: "active",
       },
       {
-        date: "MAY 20",
-        title: "Regular Registration Deadline",
+        date: "JAN 10",
+        title: "Sample Registration Closes",
         description:
-          "Final registration closure for both in-person and virtual participants.",
+          "Placeholder cutoff date for confirming attendee seats.",
         status: "upcoming",
       },
       {
-        date: "MAY 27",
-        title: "Conference Date",
+        date: "JAN 15",
+        title: "Sample Showcase Day",
         description:
-          "Keynotes, technical sessions, and paper presentations in hybrid mode.",
-        badge: "Hybrid Mode",
+          "Placeholder main event day with sample talks and project booths.",
+        badge: "Demo Event",
         highlight: true,
         status: "upcoming",
       },
     ],
   },
   {
-    slug: "uwu-hackathon-2026",
-    day: "24",
-    month: "OCT",
-    title: "UWU Hackathon 2026",
+    slug: "sample-cs-workshop",
+    day: "22",
+    month: "JAN",
+    title: "Sample Coding Workshop (Demo)",
     description:
-      "A 24-hour build sprint hosted by the Computer Society: form a team, ship a prototype, pitch to judges.",
+      "Placeholder hands-on coding workshop covering sample software workflows, team exercises, and guided practice.",
     tag: "Computer Society",
     cover: "/photos/events/vision-code.jpg",
-    time: "09:00 · 24 HOURS",
+    time: "09:00 – 16:00",
     venue: {
       mode: "in-person",
-      place: "Faculty of Applied Sciences",
+      place: "Sample Lab (TBA)",
     },
     collaboration: {
-      name: "SLASSCOM",
+      name: "Sample Tech Partner (Demo)",
       kind: "external",
       description:
-        "Sri Lanka's ICT industry association, connecting student builders with mentors, showcase opportunities and the wider technology sector.",
+        "Placeholder description for a sample external partner supporting this demonstration coding workshop.",
     },
     sponsors: [
-      "IEEE Sri Lanka Section",
-      "Faculty of Applied Sciences, UWU",
-      "SLASSCOM",
+      "Sample Sponsor A (Placeholder)",
+      "Sample Community Partner (Placeholder)",
     ],
     gallery: [
       "/photos/events/hack-night.jpg",
@@ -270,52 +248,45 @@ export const EVENTS = [
       "/photos/control-panel.jpg",
     ],
     speaker: {
-      name: "Eng. Kasun Perera",
-      title: "Software architect and IEEE volunteer",
+      name: "Guest Speaker (TBA)",
+      title: "Sample Workshop Facilitator",
       photo: "/photos/committee-placeholder.jpg",
-      bio: "Kasun has spent a decade shipping distributed systems and mentoring student teams through their first hackathons. He opens the sprint with a walk-through of scoping a build a team can actually finish in twenty-four hours.",
+      bio: "Placeholder bio for the sample coding workshop facilitator. Real presenter details are added once confirmed.",
     },
     feedbacks: [
       {
         quote:
-          "We arrived with an idea on paper and left with a prototype the judges actually used. The format is intense, but the mentors kept us honest about scope.",
-        name: "Nimasha Perera",
-        role: "Third year, Faculty of Applied Sciences",
+          "Placeholder participant feedback on the sample coding exercises and guided walkthrough.",
+        name: "Sample Attendee 3",
+        role: "Sample Undergraduate",
       },
       {
         quote:
-          "Forming a team on the spot turned out to be the best part — we shipped with people we had never met before.",
-        name: "Tharindu Bandara",
-        role: "Second year, Faculty of Science and Technology",
+          "Demo testimonial noting collaborative problem solving during the sample workshop.",
+        name: "Sample Attendee 4",
+        role: "Sample Participant",
       },
     ],
     timeline: [
       {
-        date: "OCT 01",
-        title: "Team Registration Opens",
+        date: "JAN 02",
+        title: "Sample Sign-Ups Open",
         description:
-          "Registration opens for university builder teams across all faculties.",
+          "Placeholder milestone for opening workshop participant registration.",
         status: "completed",
       },
       {
-        date: "OCT 14",
-        title: "Idea Submissions & Mentoring",
+        date: "JAN 14",
+        title: "Sample Setup Guide Shared",
         description:
-          "Initial proposal submission deadline and online mentor office hours.",
+          "Placeholder milestone for sharing sample starter materials.",
         status: "completed",
       },
       {
-        date: "OCT 20",
-        title: "Finalist Shortlist Announced",
+        date: "JAN 22",
+        title: "Sample Workshop Day",
         description:
-          "Top 20 teams shortlisted for the on-site hackathon sprint.",
-        status: "completed",
-      },
-      {
-        date: "OCT 24",
-        title: "24-Hour Build Sprint & Demo Day",
-        description:
-          "Kickoff sprint at Faculty of Applied Sciences, pitching to industry judges.",
+          "Placeholder on-site coding session and demo walkthrough.",
         badge: "In-Person",
         highlight: true,
         status: "active",
@@ -323,160 +294,143 @@ export const EVENTS = [
     ],
   },
   {
-    slug: "roborace-challenge",
-    day: "08",
-    month: "NOV",
-    title: "RoboRace Challenge",
+    slug: "sample-ras-lab",
+    day: "05",
+    month: "FEB",
+    title: "Sample Robotics Lab (Demo)",
     description:
-      "Design and race autonomous line-following robots in the Robotics and Automation Society's annual competition.",
+      "Placeholder practical robotics lab session exploring sample sensors, control basics, and test-track trials.",
     tag: "RAS",
     cover: "/photos/events/ros-robot.jpg",
     time: "13:00 – 17:00",
     venue: {
       mode: "in-person",
-      place: "Robotics Laboratory, Badulla",
+      place: "Sample Robotics Room (TBA)",
     },
     collaboration: {
-      name: "IEEE Computer Society Student Branch",
+      name: "Sample Partner Chapter (Demo)",
       kind: "chapter",
       description:
-        "The branch's Computer Society chapter co-runs the vision track: teams get its course-detection pipeline, and its members judge the final runs alongside RAS.",
+        "Placeholder description for a sample chapter collaboration supporting the demonstration robotics lab.",
     },
-    sponsors: [
-      "IEEE Sri Lanka Section",
-      "Faculty of Science and Technology, UWU",
-    ],
+    sponsors: ["Sample Hardware Partner (Placeholder)"],
     gallery: [
       "/photos/events/ros-robot.jpg",
       "/photos/events/plc-panel.jpg",
       "/photos/robotics-arm.jpg",
     ],
     speaker: {
-      name: "Dr. Anura Mendis",
-      title: "Embedded systems lecturer and robotics mentor",
+      name: "Sample Speaker",
+      title: "Sample Robotics Mentor (TBA)",
       photo: "/photos/committee-placeholder.jpg",
-      bio: "Anura has coached student robotics teams for eight years, from first line-followers to national finals. He walks the field through tuning a PID loop the pragmatic way before the gates open.",
+      bio: "Placeholder biography for the sample robotics lab mentor. Real instructor details will replace this copy before launch.",
     },
     feedbacks: [
       {
         quote:
-          "The practice lane was the difference — by the time our run counted, the robot had already failed every corner at least once.",
-        name: "Dilshan Fernando",
-        role: "Fourth year, Faculty of Science and Technology",
+          "Placeholder attendee comment about testing sample hardware kits on the practice track.",
+        name: "Sample Attendee 5",
+        role: "Sample Lab Participant",
       },
       {
         quote:
-          "Watching the vision track run live made the Computer Society session finally click. We are joining that chapter next.",
-        name: "Ayesha Rahman",
-        role: "Third year, Faculty of Management Studies",
+          "Demo feedback describing how the sample lab walkthrough helped clarify basic sensor tuning.",
+        name: "Sample Attendee 6",
+        role: "Sample Student Member",
       },
     ],
     timeline: [
       {
-        date: "OCT 15",
-        title: "Rulebook & Registration Opens",
+        date: "JAN 18",
+        title: "Sample Registration Opens",
         description:
-          "Official track specs, line dimensions, and registration release.",
+          "Placeholder milestone for lab team sign-ups and safety notes.",
         status: "completed",
       },
       {
-        date: "OCT 28",
-        title: "Workshop: Line-Following & Vision",
+        date: "JAN 29",
+        title: "Sample Kit Briefing",
         description:
-          "Hands-on clinic on camera, sensor choices, and PID tuning.",
+          "Placeholder pre-lab orientation on sample components and tools.",
         status: "completed",
       },
       {
-        date: "NOV 04",
-        title: "Track Testing & Calibration",
+        date: "FEB 05",
+        title: "Sample Lab Session",
         description:
-          "Open track calibration session at the Robotics Laboratory.",
-        status: "completed",
-      },
-      {
-        date: "NOV 08",
-        title: "Final Competition & Race Day",
-        description:
-          "Timed runs, obstacle trials, and championship finals.",
-        badge: "Arena",
+          "Placeholder hands-on build and track testing afternoon.",
+        badge: "Lab Demo",
         highlight: true,
         status: "upcoming",
       },
     ],
   },
   {
-    slug: "she-leads-in-tech",
-    day: "22",
-    month: "NOV",
-    title: "She Leads in Tech",
+    slug: "sample-wie-session",
+    day: "12",
+    month: "FEB",
+    title: "Sample Mentoring Session (Demo)",
     description:
-      "An evening of talks and mentoring with women engineers from Sri Lanka's leading tech companies.",
+      "Placeholder mentoring and career discussion session featuring sample panel talks and open Q&A.",
     tag: "WIE",
     cover: "/photos/events/cv-clinic.jpg",
     time: "16:00 – 19:00",
     venue: {
       mode: "hybrid",
-      place: "Main Auditorium · livestream",
+      place: "Sample Auditorium (TBA)",
     },
     collaboration: {
-      name: "UWU Career Services Unit",
+      name: "Sample Career Unit (Demo)",
       kind: "external",
       description:
-        "The university's career services unit brings placement advisers and alumni into the room, so the evening ends with concrete next steps rather than stories alone.",
+        "Placeholder collaboration text describing sample advisory support for this demonstration mentoring session.",
     },
-    sponsors: ["IEEE Sri Lanka Section", "IEEE WIE Affinity Group, Sri Lanka"],
+    sponsors: ["Sample Affinity Partner (Placeholder)"],
     gallery: [
       "/photos/events/cv-clinic.jpg",
       "/photos/liquid-crystal.jpg",
       "/photos/events/hack-night.jpg",
     ],
     speaker: {
-      name: "Eng. Sanduni Fernando",
-      title: "Software engineer and IEEE volunteer",
+      name: "Guest Speaker (TBA)",
+      title: "Sample Industry Mentor",
       photo: "/photos/committee-placeholder.jpg",
-      bio: "Sanduni works on payments infrastructure and has mentored first-generation students through their first internships. She closes the evening with a candid hour on interviewing, pay conversations and staying in tech.",
+      bio: "Placeholder speaker bio for the sample mentoring session. Confirmed speaker information will appear here once scheduled.",
     },
     feedbacks: [
       {
         quote:
-          "Three of us asked about internships on the way out and actually got answers we could use in applications the same night.",
-        name: "Ishara Wickramasinghe",
-        role: "Second year, Faculty of Management Studies",
+          "Placeholder feedback highlighting helpful sample career tips and open Q&A discussions.",
+        name: "Sample Attendee 7",
+        role: "Sample Mentee",
       },
       {
         quote:
-          "Hearing how people from the same faculties got into the industry made it feel possible rather than aspirational.",
-        name: "Maleesha Gunawardena",
-        role: "Third year, Faculty of Applied Sciences",
+          "Demo quote illustrating student reflections after a sample mentoring roundtable.",
+        name: "Sample Attendee 8",
+        role: "Sample Student Participant",
       },
     ],
     timeline: [
       {
-        date: "NOV 01",
-        title: "Mentee Applications Open",
+        date: "JAN 25",
+        title: "Sample Applications Open",
         description:
-          "Registration opens for women undergraduates in STEM faculties.",
+          "Placeholder milestone for opening mentoring session RSVPs.",
         status: "completed",
       },
       {
-        date: "NOV 12",
-        title: "Speaker Panel Announced",
+        date: "FEB 04",
+        title: "Sample Panel Preview",
         description:
-          "Lineup of women engineering leaders and topic agendas published.",
+          "Placeholder milestone for announcing sample discussion topics.",
         status: "completed",
       },
       {
-        date: "NOV 18",
-        title: "Registration Closes",
+        date: "FEB 12",
+        title: "Sample Mentoring Evening",
         description:
-          "Seat confirmation and RSVP cutoff for auditorium and livestream.",
-        status: "completed",
-      },
-      {
-        date: "NOV 22",
-        title: "Keynote & Mentoring Evening",
-        description:
-          "Auditorium keynote, roundtable breakout sessions, and career clinic.",
+          "Placeholder panel talk and breakout Q&A session.",
         badge: "Hybrid",
         highlight: true,
         status: "upcoming",
@@ -484,146 +438,66 @@ export const EVENTS = [
     ],
   },
   {
-    slug: "industrial-automation-symposium-2026",
-    day: "05",
-    month: "DEC",
-    title: "Industrial Automation Symposium 2026",
+    slug: "sample-ias-seminar",
+    day: "19",
+    month: "FEB",
+    title: "Sample Automation Seminar (Demo)",
     description:
-      "Full-day technical symposium featuring PLC architecture, smart grid integration, and factory automation visits.",
+      "Placeholder technical seminar introducing sample industrial control concepts, simulations, and system architecture.",
     tag: "Industry Applications Society",
     cover: "/photos/events/plc-panel.jpg",
     time: "09:00 – 16:30",
     venue: {
       mode: "in-person",
-      place: "Auditorium Complex, Faculty of Technological Studies",
+      place: "Sample Seminar Hall (TBA)",
     },
     collaboration: {
-      name: "IEEE IAS Sri Lanka Chapter",
+      name: "Sample Partner Chapter (Demo)",
       kind: "chapter",
       description:
-        "Joint technical lecture series and factory control architecture demonstrations.",
+        "Placeholder collaboration description for a sample partner chapter co-hosting this demonstration seminar.",
     },
-    sponsors: ["IEEE Sri Lanka Section", "IEEE IAS Sri Lanka Chapter"],
+    sponsors: ["Sample Industry Partner (Placeholder)"],
     gallery: [
       "/photos/events/plc-panel.jpg",
       "/photos/control-panel.jpg",
       "/photos/liquid-crystal.jpg",
     ],
     speaker: {
-      name: "Dr. P. Jayasena",
-      title: "Senior Lecturer in Mechatronics",
+      name: "Sample Speaker",
+      title: "Sample Seminar Presenter (TBA)",
       photo: "/photos/committee-placeholder.jpg",
-      bio: "Dr. Jayasena conducts active research in industrial control loops and cyber-physical security.",
+      bio: "Placeholder biography for the sample automation seminar speaker. Actual speaker details will be published later.",
     },
     feedbacks: [
       {
         quote:
-          "The PLC live simulator clinic was invaluable for our course projects.",
-        name: "Gayan Bandara",
-        role: "Fourth year, Faculty of Technological Studies",
+          "Placeholder attendee feedback on the sample control panel walkthrough and simulation demo.",
+        name: "Sample Attendee 9",
+        role: "Sample Seminar Participant",
       },
     ],
     timeline: [
       {
-        date: "NOV 10",
-        title: "Abstract Submissions Open",
+        date: "JAN 28",
+        title: "Sample Seat Booking Opens",
         description:
-          "Call for industry projects, automation demos, and poster abstracts.",
+          "Placeholder milestone for opening seminar participant bookings.",
         status: "completed",
       },
       {
-        date: "NOV 24",
-        title: "Demo Slot Confirmation",
+        date: "FEB 11",
+        title: "Sample Agenda Released",
         description:
-          "Hardware booth and PLC simulator slot allocations confirmed.",
+          "Placeholder milestone for publishing sample session topics.",
         status: "completed",
       },
       {
-        date: "DEC 01",
-        title: "Delegate Pass Registration Closes",
+        date: "FEB 19",
+        title: "Sample Seminar Day",
         description:
-          "Final registration window for student and faculty participants.",
-        status: "completed",
-      },
-      {
-        date: "DEC 05",
-        title: "Symposium & Factory Control Demos",
-        description:
-          "Technical symposium, smart grid demos, and factory control sessions.",
-        badge: "Full-day",
-        highlight: true,
-        status: "upcoming",
-      },
-    ],
-  },
-  {
-    slug: "ieee-uwu-congress-2026",
-    day: "19",
-    month: "DEC",
-    title: "IEEE UWU Congress 2026",
-    description:
-      "The flagship annual congregation of IEEE volunteers at Uva Wellassa University: chapter showcases, keynote addresses, and leadership awards.",
-    tag: "IEEE Student Branch",
-    cover: "/photos/events/hack-night.jpg",
-    time: "08:30 – 18:00",
-    venue: {
-      mode: "in-person",
-      place: "Main University Gymnasium & Convention Hall",
-    },
-    collaboration: {
-      name: "UWU Vice Chancellor's Office",
-      kind: "external",
-      description:
-        "University patron and student volunteer leadership coordination.",
-    },
-    sponsors: ["IEEE Sri Lanka Section", "UWU Vice Chancellor's Office"],
-    gallery: [
-      "/photos/events/hack-night.jpg",
-      "/photos/events/vision-code.jpg",
-      "/photos/robotics-arm.jpg",
-    ],
-    speaker: {
-      name: "Kavindu Dimal",
-      title: "Student Branch Chair 2025/2026",
-      photo: "/photos/committee-placeholder.jpg",
-      bio: "Opening keynote on university chapter growth and student technical impact across the Uva Province.",
-    },
-    feedbacks: [
-      {
-        quote:
-          "The Congress unites all four chapters under one roof — the best networking day of the year.",
-        name: "Tharindu Wickrama",
-        role: "Third year volunteer",
-      },
-    ],
-    timeline: [
-      {
-        date: "NOV 20",
-        title: "Delegate Nominations Open",
-        description:
-          "Branch executive committee and chapter volunteer nominations open.",
-        status: "completed",
-      },
-      {
-        date: "DEC 05",
-        title: "General Registration Closes",
-        description:
-          "RSVP deadline for member delegates and distinguished alumni guests.",
-        status: "completed",
-      },
-      {
-        date: "DEC 12",
-        title: "Annual Awards Shortlist Announced",
-        description:
-          "Announcement of shortlisted student volunteers and chapter projects.",
-        status: "completed",
-      },
-      {
-        date: "DEC 19",
-        title: "Annual Congress & Awards Gala",
-        description:
-          "Chapter showcases, keynote addresses, and volunteer recognition gala.",
-        badge: "Main Hall",
+          "Placeholder technical seminar and demonstration booths.",
+        badge: "Demo Seminar",
         highlight: true,
         status: "upcoming",
       },
@@ -642,30 +516,30 @@ export const EVENTS = [
  */
 export const PAST_EVENTS = [
   {
-    day: "06",
-    month: "OCT",
-    title: "IEEE Day Celebration",
+    day: "10",
+    month: "DEC",
+    title: "Sample Past Workshop (Demo)",
     description:
-      "Chapter stands, live demos and a quiz night marking IEEE Day on campus.",
-    tag: "WIE",
+      "Placeholder archive entry representing a past hands-on workshop held during an earlier term.",
+    tag: "Computer Society",
     cover: "/photos/events/hack-night.jpg",
   },
   {
-    day: "19",
-    month: "SEP",
-    title: "Vision for Line Followers",
+    day: "18",
+    month: "NOV",
+    title: "Sample Past Seminar (Demo)",
     description:
-      "A hands-on clinic on camera and sensor choices for competition robots.",
+      "Placeholder archive entry representing a past technical seminar and Q&A session.",
     tag: "RAS",
     cover: "/photos/events/vision-code.jpg",
   },
   {
-    day: "28",
-    month: "AUG",
-    title: "Résumé & Interview Clinic",
+    day: "24",
+    month: "OCT",
+    title: "Sample Past Meetup (Demo)",
     description:
-      "Résumé reviews and mock interviews with alumni working in software teams.",
-    tag: "Computer Society",
+      "Placeholder archive entry representing a past student mentoring and networking meetup.",
+    tag: "WIE",
     cover: "/photos/events/cv-clinic.jpg",
   },
 ] as const;

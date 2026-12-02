@@ -13,7 +13,7 @@ export interface EventTimelineProps {
 /**
  * Event timeline / Important dates.
  *
- * Recreates the milestone schedule from event announcements (e.g. IMPETUS 2026 poster):
+ * Recreates the milestone schedule from event announcements:
  * - Desktop (>= 1280px): horizontal milestone rail with node track, header dividers,
  *   and a dedicated highlight card for the final conference/event date.
  * - Mobile / Tablet (< 1280px): clean vertical connected stepper with perfectly aligned

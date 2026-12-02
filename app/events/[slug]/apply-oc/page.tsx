@@ -181,7 +181,7 @@ export default function EventApplyOcPage({ params }: PageProps) {
             <p className="leading-relaxed text-[#4A5B6B]">
               This application is exclusively for joining the student volunteer Organizing Committee (OC).
               <strong> Applying to the OC does not register you as an event participant or grant event entry credentials.</strong>{" "}
-              If you wish to participate in the hackathon or challenge as a competitor or audience member, please complete the{" "}
+              If you wish to participate in the event as a competitor or audience member, please complete the{" "}
               <Link href={`/events/${event.slug}/register`} className="font-semibold text-[#00629B] underline">
                 Participant Registration Form
               </Link>
