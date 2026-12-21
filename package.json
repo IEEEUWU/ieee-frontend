@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@phosphor-icons/react": "^2.1.10",
     "motion": "^14.0.0",
     "next": "16.3.8",

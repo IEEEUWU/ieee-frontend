@@ -1,102 +1,128 @@
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { RULE_TOP_FAINT, TEXT_15_MED } from "./styles";
+import { ArrowRight } from "@phosphor-icons/react/ssr";
+import { CHAPTERS } from "./data";
 
-/**
- * The chapter identity a unit page's footer carries: its name leading the
- * address line, its charter letters in the wordmark, and its brand colour in
- * the wordmark gradient. Optional — the homepage and /events pass nothing
- * and render the published branch footer byte for byte.
- */
 export type FooterIdentity = {
-  /** Full display name leading the address, e.g. "IEEE Computer Society". */
   readonly name: string;
-  /** Charter letters for the wordmark, e.g. "IEEECS". */
   readonly wordmark: string;
-  /** The unit's brand colour, replacing IEEE blue in the gradient. */
   readonly brand: string;
 };
 
-/**
- * Full-bleed footer: three columns, oversized wordmark.
- * Responsive: stacks cleanly on mobile, fluid typography.
- */
-export function LandingFooter({ identity }: { identity?: FooterIdentity }) {
-  const accent = identity?.brand ?? "#00629B";
+const footerGroups = [
+  {
+    label: "Technical chapters",
+    links: CHAPTERS.filter(({ tag }) => tag !== "AFFINITY GROUP"),
+  },
+  {
+    label: "Affinity group",
+    links: CHAPTERS.filter(({ tag }) => tag === "AFFINITY GROUP"),
+  },
+];
 
+const layerDepth = 45;
+const ridgeCount = 18;
+
+/** Stack impressions of one line of type, with the lower copies cropped at the page edge. */
+function FooterWordmark({ text }: { text: string }) {
   return (
-    <footer
-      data-land="footer"
-      className={`${RULE_TOP_FAINT} flex w-full flex-col items-start gap-8 sm:gap-10 bg-white px-4 sm:px-6 md:px-10 pt-10 sm:pt-16 pb-0`}
+    <svg
+      aria-hidden="true"
+      className="footer-type"
+      viewBox="0 0 800 240"
+      preserveAspectRatio="none"
     >
-      <div className="flex w-full flex-col md:flex-row items-start justify-between gap-6 md:gap-8">
-        <div className="w-full md:w-[320px]">
-          <p className="text-[14px] sm:text-[15px] leading-[1.6] text-[#4A5B6B]">
-            {identity?.name ?? "IEEE Student Branch"}, Uva Wellassa University,
-            Passara Road, Badulla, Sri Lanka
-          </p>
-        </div>
-        <div>
-          <div className={`${TEXT_15_MED} flex flex-wrap items-center gap-x-2 gap-y-1`}>
-            <Link href="/cs" className="hover:text-[#00629B] hover:underline">
-              Computer Society
-            </Link>
-            <span aria-hidden="true" className="text-[#8796A5]">·</span>
-            <Link href="/ias" className="hover:text-[#00629B] hover:underline">
-              IAS
-            </Link>
-            <span aria-hidden="true" className="text-[#8796A5]">·</span>
-            <Link href="/ras" className="hover:text-[#00629B] hover:underline">
-              RAS
-            </Link>
-            <span aria-hidden="true" className="text-[#8796A5]">·</span>
-            <Link href="/wie" className="hover:text-[#00629B] hover:underline">
-              WIE
-            </Link>
-            <span aria-hidden="true" className="text-[#8796A5]">·</span>
-            <Link href="/events" className="hover:text-[#00629B] hover:underline">
-              Events
-            </Link>
-          </div>
-        </div>
-        <div>
-          <p className="text-[14px] sm:text-[15px] text-[#8796A5]">
-            © 2026 IEEE UWU
-          </p>
-        </div>
-      </div>
-      <svg
-        viewBox="0 0 74 18"
-        className="block h-auto w-full select-none"
-        role="img"
-        aria-label={identity?.name ?? "IEEE UWU"}
-      >
-        <defs>
-          <linearGradient
-            id="landing-wordmark-gradient"
-            gradientUnits="userSpaceOnUse"
-            x1="0"
-            y1="18"
-            x2="0"
-            y2="0"
-          >
-            <stop offset="0" stopColor={accent} />
-            <stop offset="0.4" stopColor={accent} />
-            <stop offset="1" stopColor={accent} stopOpacity="0.05" />
-          </linearGradient>
-        </defs>
+      <defs>
         <text
-          x="37"
-          y="14.8"
+          id="footer-letters"
+          x="400"
+          y="110"
           textAnchor="middle"
-          textLength="74"
+          textLength="794"
           lengthAdjust="spacingAndGlyphs"
-          fontSize="16"
-          fontWeight="700"
-          fill="url(#landing-wordmark-gradient)"
+          fontSize="146"
+          letterSpacing="-5"
+          fontWeight="450"
         >
-          {identity?.wordmark ?? "IEEEUWU"}
+          {text}
         </text>
-      </svg>
+        <filter id="footer-shadow" x="-5%" y="-15%" width="110%" height="145%">
+          <feDropShadow
+            dx="0"
+            dy="5"
+            stdDeviation="2.6"
+            floodColor="currentColor"
+            floodOpacity="0.68"
+          />
+        </filter>
+        <g id="footer-layer">
+          {Array.from({ length: ridgeCount }, (_, index) => (
+            <use
+              key={index}
+              href="#footer-letters"
+              y={layerDepth * (1 - index / ridgeCount)}
+              className="footer-ridge"
+            />
+          ))}
+          <g filter="url(#footer-shadow)">
+            <use href="#footer-letters" y="3" fill="currentColor" />
+            <use href="#footer-letters" className="footer-face" />
+          </g>
+        </g>
+      </defs>
+      {[4, 3, 2, 1, 0].map((offset) => (
+        <use key={offset * layerDepth} href="#footer-layer" y={offset * layerDepth} />
+      ))}
+    </svg>
+  );
+}
+
+export function LandingFooter({
+  identity,
+  children,
+}: {
+  identity?: FooterIdentity;
+  children?: ReactNode;
+}) {
+  return (
+    <footer className="closing">
+      {children && <div className="wrap">{children}</div>}
+      <div
+        id="footer"
+        data-land="footer"
+        className="site-footer"
+        style={{ "--footer-brand": identity?.brand ?? "#00629B" } as CSSProperties}
+      >
+        <div className="wrap">
+          <div className="footer-content">
+            <div>
+              <p className="footer-title">{identity?.name ?? "IEEE Student Branch"}</p>
+              <address>
+                Uva Wellassa University
+                <br />
+                Passara Road, Badulla, Sri Lanka
+              </address>
+              <Link href="/events" className="footer-events">
+                Events <ArrowRight aria-hidden />
+              </Link>
+            </div>
+            <nav aria-label="Chapters and affinity group">
+              {footerGroups.map(({ label, links }) => (
+                <div key={label}>
+                  <p>{label}</p>
+                  {links.map(({ href, title }) => (
+                    <Link key={href} href={href}>
+                      {title}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </nav>
+          </div>
+          <div className="footer-credit">© 2026 IEEE UWU</div>
+        </div>
+        <FooterWordmark text={identity?.wordmark ?? "IEEEUWU"} />
+      </div>
     </footer>
   );
 }

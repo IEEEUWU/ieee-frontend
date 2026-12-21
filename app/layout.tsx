@@ -1,57 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import "@fontsource-variable/archivo";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./globals.css";
-
-/**
- * Type.
- *
- * Two families, two jobs.
- *
- * Archivo carries all prose and all display. It is a grotesque built for
- * high-performance screen use, and it holds its weight at 12rem without the
- * counters filling in the way softer faces do at that size.
- *
- * IBM Plex Mono carries the technical register only: charter codes, dates,
- * register labels, instrument values. Mono is not decoration here. Wherever the
- * page is stating a fact that a reader might want to copy or compare, it is set
- * in mono, so "this is data" is legible before the sentence is read.
- *
- * Both are subset to Latin, preloaded, and served from the build rather than a
- * third-party request at runtime. `display: swap` plus the size-adjusted metrics
- * keep the layout shift at zero.
- */
-const archivo = Archivo({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-archivo",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-plex-mono",
-  weight: ["400", "500", "600"],
-});
-
-/**
- * IBM Plex Sans carries the landing page. The source design is set entirely
- * in Plex Sans at four weights; scoped rules under `.landing-page` swap the
- * family in without touching the rest of the site.
- */
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-plex-sans",
-  weight: ["400", "500", "600", "700"],
-});
+import "./branch.css";
+import "./committee.css";
 
 const SITE_URL = "https://ieee-uwu-student-branch.vercel.app";
-const TITLE = "IEEE Uva Wellassa Student Branch: five societies, one branch";
+const TITLE = "IEEE Student Branch | Uva Wellassa University";
 const DESCRIPTION =
-  "Five chartered IEEE societies operating under one student branch at Uva Wellassa University, Badulla, Sri Lanka. Society scopes, technical areas, and a record that names what is still unpublished.";
+  "Three technical chapters and one affinity group at Uva Wellassa University in Badulla, Sri Lanka.";
 
 export const metadata: Metadata = {
+  other: { "page-type": "service", "site-kind": "other" },
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
@@ -135,10 +95,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en-GB"
-      className={`${archivo.variable} ${plexMono.variable} ${plexSans.variable}`}
-    >
+    <html lang="en-GB" data-type="service" className="m-enter">
       <body>
         <script
           type="application/ld+json"

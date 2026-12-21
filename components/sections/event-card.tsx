@@ -62,7 +62,7 @@ export function EventCard({ event }: { event: EventRecord }) {
     "--unit-hover": `${colour.brand}2E`,
   } as CSSProperties;
 
-  const shell = `${BORDER_CARD} group flex flex-col overflow-hidden rounded-3xl bg-white`;
+  const shell = `${BORDER_CARD} group event-card flex flex-col overflow-hidden rounded-2xl bg-white`;
 
   const body = (
     <>

@@ -43,7 +43,7 @@ export function LandingEventCards() {
               type="button"
               aria-pressed={view === key}
               onClick={() => setView(key)}
-              className={`rounded-full px-5 py-2.5 text-[15px] font-medium transition-colors ${
+              className={`min-h-11 rounded-full px-5 py-2.5 text-[15px] font-medium transition-colors ${
                 view === key
                   ? "bg-(--unit-tint) text-(--unit-ink)"
                   : "text-[#4A5B6B] hover:bg-(--unit-hover)"

@@ -1,0 +1,302 @@
+/* The same roster can appear inside a chapter or across the full branch page. */
+#committee {
+  --gutter: clamp(14px, 1.6vw, 24px);
+  container-type: inline-size;
+}
+.branch-committee {
+  background: #f3f8fc;
+  width: 100%;
+  padding-block: var(--section-space);
+}
+.branch-committee > .wrap {
+  display: grid;
+  align-content: center;
+  gap: 36px;
+}
+.people,
+.roster {
+  display: grid;
+  width: 100%;
+  gap: 32px var(--gutter);
+  grid-template-columns: minmax(0, 1fr);
+}
+.member-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+  font-size: clamp(18px, 1.55vw, 23px);
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  color: var(--ink);
+}
+.member-group h3::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--rule);
+}
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px var(--gutter);
+}
+[data-member],
+.member-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.member-info {
+  flex: auto;
+  width: 100%;
+  gap: 5px;
+}
+.portrait {
+  aspect-ratio: 4/5;
+  width: 100%;
+  border-radius: 10px;
+  background: #e1eaf1;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1);
+  transition: filter 320ms ease;
+}
+@media (hover: hover) {
+  [data-member]:hover .portrait img {
+    filter: none;
+  }
+}
+[data-member]:is(:focus-within, :active) .portrait img {
+  filter: none;
+}
+/* Touch browsers may apply :active only briefly after a tap. */
+@media (hover: none) {
+  .portrait img {
+    transition-delay: 900ms;
+  }
+  [data-member]:is(:active, :focus-within) .portrait img {
+    transition: none;
+  }
+}
+.member-name {
+  font-weight: 620;
+  font-size: clamp(16px, 1.32vw, 20px);
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.member-role {
+  font-size: clamp(14px, 1vw, 16px);
+  color: var(--unit-ink);
+  line-height: 1.35;
+  padding-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+.member-contacts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 176px);
+  color: #475d71;
+  margin-top: auto;
+}
+.member-contacts a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 6px;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.member-contacts a:is(:hover, :focus-visible) {
+  background: var(--unit-tint);
+  color: var(--unit-ink);
+}
+.member-initials {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--unit-tint);
+  color: var(--unit-ink);
+  font-weight: 600;
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+.term-row,
+.term-picker button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.term-row {
+  flex-wrap: wrap;
+  padding-block: 8px;
+}
+.term-picker {
+  position: relative;
+  width: min(240px, 100%);
+}
+.term-picker button {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+#excom-term {
+  background: white;
+  border: 1px solid var(--unit-line);
+}
+#excom-term:hover {
+  border-color: var(--unit-ink);
+}
+.term-picker button span {
+  font-size: 13px;
+  color: var(--unit-ink);
+}
+.term-picker svg {
+  margin-left: auto;
+}
+.term-picker [aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+#term-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  width: 100%;
+  padding: 6px;
+  z-index: 2;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px #091f3814;
+}
+#term-options button:is(:hover, :focus-visible, [aria-selected="true"]) {
+  background: var(--unit-tint);
+}
+@container (min-width: 540px) {
+  .profiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-count="2"] .profiles,
+  [data-count="4"] .profiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .profiles:has(.member-initials):not(:has(.portrait)) [data-member] {
+    flex-direction: row;
+    gap: 16px;
+  }
+}
+@container (min-width: 675px) {
+  [data-count="4"] .profiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (min-width: 1000px) {
+  .people {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .member-group {
+    grid-column: 1/-1;
+  }
+  .member-group[data-count="2"]:has(+ [data-count="4"]) {
+    grid-column: span 2;
+  }
+  [data-count="2"] + [data-count="4"] {
+    grid-column: span 4;
+  }
+  [data-count="6"] .profiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  [data-count="3"] [data-member] {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  [data-count="3"] .portrait {
+    width: 42%;
+    flex: none;
+    margin: 0;
+  }
+  [data-count="3"] .member-info {
+    width: auto;
+  }
+  [data-count="2"] .member-initials {
+    margin: 0;
+  }
+  [data-count="2"] [data-member]:has(.member-initials) {
+    align-items: center;
+  }
+  [data-count="2"] [data-member]:has(.member-initials) .member-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  [data-count="2"] .member-initials + .member-info .member-contacts {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 176px;
+    margin: auto;
+  }
+}
+@container (max-width: 539px) {
+  .profiles {
+    gap: 18px 12px;
+  }
+  .member-contacts svg {
+    width: 16px;
+  }
+  .member-name {
+    font-size: 15px;
+  }
+  .member-role {
+    font-size: 13px;
+  }
+  [data-count="3"] [data-member]:last-child {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  [data-count="3"] [data-member]:last-child .portrait {
+    width: calc(50% - 6px);
+    flex: none;
+    margin: 0;
+  }
+}
+
+@container (min-width: 540px) and (max-width: 999px) {
+  [data-count="2"] [data-member]:has(.portrait) {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+  [data-count="2"] .portrait {
+    flex: none;
+    width: 41%;
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .term-row {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .term-picker {
+    width: min(100%, 220px);
+  }
+}

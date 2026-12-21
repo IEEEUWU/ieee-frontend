@@ -5,7 +5,7 @@
 
 const TITLE =
   "text-[28px] sm:text-[36px] md:text-[48px] font-semibold tracking-[-0.7px] sm:tracking-[-1.2px] md:tracking-[-1.5px] leading-[1.15] text-[#0B1B2B]";
-const LEDE = "text-[15px] sm:text-[17px] leading-[1.6] text-[#4A5B6B]";
+const LEDE = "text-[15px] sm:text-[17px] leading-[1.6] text-[#405367]";
 
 export function SectionHeading({
   title,
@@ -32,7 +32,7 @@ export function SectionHeading({
         <h2 className={TITLE}>{title}</h2>
       </div>
       {lede ? (
-        <div className="w-full md:w-[360px]">
+        <div className="w-full md:w-2/5 lg:w-1/3">
           <p className={LEDE}>{lede}</p>
         </div>
       ) : null}

@@ -67,7 +67,7 @@ export const CHAPTERS = [
     logo: { src: "/brand/chapters/uwu-wie.png", width: 920, height: 136 },
     title: "Women in Engineering",
     description:
-      "Inspiring and empowering women in STEM through mentorship, leadership programs and outreach.",
+      "Mentoring, leadership programs and outreach for women in science, technology, engineering and mathematics.",
     dark: true,
   },
 ] as const;
@@ -141,8 +141,8 @@ export const EVENTS = [
     day: "15",
     month: "JAN",
     title: "Sample Branch Showcase (Demo)",
-    description:
-      "Placeholder branch-wide showcase featuring sample project demos, overview talks, and networking sessions.",
+    previewTitle: "Student branch project showcase",
+    description: "See student project demonstrations and meet the teams behind them.",
     tag: "IEEE Student Branch",
     cover: "/photos/events/hack-night.jpg",
     time: "09:00 – 17:00",
@@ -223,8 +223,8 @@ export const EVENTS = [
     day: "22",
     month: "JAN",
     title: "Sample Coding Workshop (Demo)",
-    description:
-      "Placeholder hands-on coding workshop covering sample software workflows, team exercises, and guided practice.",
+    previewTitle: "Software development workshop",
+    description: "Work through a coding exercise in a team with step-by-step guidance.",
     tag: "Computer Society",
     cover: "/photos/events/vision-code.jpg",
     time: "09:00 – 16:00",
@@ -298,8 +298,8 @@ export const EVENTS = [
     day: "05",
     month: "FEB",
     title: "Sample Robotics Lab (Demo)",
-    description:
-      "Placeholder practical robotics lab session exploring sample sensors, control basics, and test-track trials.",
+    previewTitle: "Robotics and sensor lab",
+    description: "Test sensors and control systems on a practice track.",
     tag: "RAS",
     cover: "/photos/events/ros-robot.jpg",
     time: "13:00 – 17:00",
@@ -370,8 +370,8 @@ export const EVENTS = [
     day: "12",
     month: "FEB",
     title: "Sample Mentoring Session (Demo)",
-    description:
-      "Placeholder mentoring and career discussion session featuring sample panel talks and open Q&A.",
+    previewTitle: "Engineering careers panel",
+    description: "Ask mentors about career paths in engineering.",
     tag: "WIE",
     cover: "/photos/events/cv-clinic.jpg",
     time: "16:00 – 19:00",
@@ -442,8 +442,8 @@ export const EVENTS = [
     day: "19",
     month: "FEB",
     title: "Sample Automation Seminar (Demo)",
-    description:
-      "Placeholder technical seminar introducing sample industrial control concepts, simulations, and system architecture.",
+    previewTitle: "Industrial automation seminar",
+    description: "Explore industrial controls and system design through simulations.",
     tag: "Industry Applications Society",
     cover: "/photos/events/plc-panel.jpg",
     time: "09:00 – 16:30",
@@ -615,25 +615,25 @@ export function bodTermGroups(members: readonly BodMember[]) {
   const seniorGroups = hasStructuredHierarchy
     ? [
         {
-          label: "LEADERSHIP",
+          label: "Leadership",
           narrow: false,
           rows: senior
             .filter((m) => LEADERSHIP_ROLES.has(m.role))
             .map((m) => [m]),
         },
         {
-          label: "EXECUTIVE OFFICERS",
+          label: "Executive officers",
           narrow: false,
           rows: [senior.filter((m) => OFFICER_ROLES.has(m.role))],
         },
         {
-          label: "TEAM HEADS",
+          label: "Team heads",
           narrow: false,
           rows: [senior.filter((m) => HEAD_ROLES.has(m.role))],
         },
       ].filter((g) => g.rows.some((r) => r.length > 0))
     : senior.length > 0
-      ? [{ label: "SENIOR EXECUTIVE COMMITTEE", rows: chunkIntoRows(senior, 3) }]
+      ? [{ label: "Senior executive committee", rows: chunkIntoRows(senior, 3) }]
       : [];
 
   const juniorGroups =
@@ -641,8 +641,8 @@ export function bodTermGroups(members: readonly BodMember[]) {
       ? [
           {
             label: hasStructuredHierarchy
-              ? "TEAM MEMBERS"
-              : "JUNIOR COMMITTEE & ASSOCIATES",
+              ? "Team members"
+              : "Junior committee & associates",
             narrow: hasStructuredHierarchy,
             rows: hasStructuredHierarchy ? [junior] : chunkIntoRows(junior, 3),
           },
@@ -673,7 +673,7 @@ export const COMMITTEE_GROUPS: {
   rows: Member[][];
 }[] = [
   {
-    label: "LEADERSHIP",
+    label: "Leadership",
     narrow: false,
     rows: [
       [member("Kavindu Dimal", "Chairperson")],
@@ -681,7 +681,7 @@ export const COMMITTEE_GROUPS: {
     ],
   },
   {
-    label: "EXECUTIVE OFFICERS",
+    label: "Executive officers",
     narrow: false,
     rows: [
       [
@@ -693,7 +693,7 @@ export const COMMITTEE_GROUPS: {
     ],
   },
   {
-    label: "TEAM HEADS",
+    label: "Team heads",
     narrow: false,
     rows: [
       [
@@ -704,7 +704,7 @@ export const COMMITTEE_GROUPS: {
     ],
   },
   {
-    label: "TEAM MEMBERS",
+    label: "Team members",
     narrow: true,
     rows: [
       [
@@ -730,13 +730,13 @@ export const MEMBER_SOCIALS: {
     name: "LinkedIn",
     icon: LinkedinLogo,
     href: () => "https://www.linkedin.com/",
-    label: (m) => `${m.name} on LinkedIn`,
+    label: () => "LinkedIn home",
   },
   {
     name: "GitHub",
     icon: GithubLogo,
     href: () => "https://github.com/",
-    label: (m) => `${m.name} on GitHub`,
+    label: () => "GitHub home",
   },
   {
     name: "Email",
@@ -748,7 +748,7 @@ export const MEMBER_SOCIALS: {
     name: "X",
     icon: XLogo,
     href: () => "https://x.com/",
-    label: (m) => `${m.name} on X`,
+    label: () => "X home",
   },
 ];
 

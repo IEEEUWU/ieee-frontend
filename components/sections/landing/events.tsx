@@ -1,63 +1,66 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "@phosphor-icons/react/ssr";
-import { EVENTS } from "./data";
-import { SectionHeading } from "./heading";
-import { BORDER_BTN2, BORDER_TAG, LABEL_XS, RULE_BOTTOM, RULE_TOP } from "./styles";
+import { EVENTS, type CalendarEvent } from "./data";
 
-/**
- * Dated rows under a split heading. Responsive: collapses nicely on mobile screens.
- */
-export function LandingEvents() {
+function EventLink({
+  event,
+  featured = false,
+}: {
+  event: CalendarEvent;
+  featured?: boolean;
+}) {
   return (
-    <section
-      id="events"
-      data-land="events"
-      className="flex w-full max-w-280 flex-col items-start gap-8 sm:gap-12 px-4 sm:px-6 md:px-10 pb-16 sm:pb-20 md:pb-30"
+    <Link
+      href={`/events/${event.slug}`}
+      className={featured ? "featured-event" : undefined}
     >
-      <SectionHeading
-        title="Upcoming events"
-        lede="Workshops, competitions and talks open to every UWU student."
-      />
-      <div className={`${RULE_TOP} flex w-full flex-col gap-0`}>
-        {EVENTS.map((event) => (
-          <Link
-            key={event.slug}
-            href={`/events/${event.slug}`}
-            className={`${RULE_BOTTOM} group flex w-full flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 md:gap-10 px-2 py-6 sm:py-8 transition-colors`}
-          >
-            <div className="flex w-auto sm:w-22 shrink-0 flex-row sm:flex-col items-center gap-2 sm:gap-0.5 rounded-2xl bg-[#00629B14] px-3.5 sm:px-0 py-1.5 sm:py-3.5">
-              <p className="text-[24px] sm:text-[32px] font-semibold text-[#00629B]">
-                {event.day}
-              </p>
-              <p className={`${LABEL_XS} text-[#00629B]`}>{event.month}</p>
-            </div>
-            <div className="flex flex-1 flex-col items-start gap-1.5">
-              <div className="w-full">
-                <h3 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.5px] text-[#0B1B2B] transition-colors group-hover:text-[#00629B]">
-                  {event.title}
-                </h3>
-              </div>
-              <div>
-                <p className="text-[15px] sm:text-[16px] leading-[1.6] text-[#4A5B6B]">
-                  {event.description}
-                </p>
-              </div>
-            </div>
-            <div className={`${BORDER_TAG} shrink-0 self-start sm:self-center rounded-full px-3.5 py-1.5 sm:py-2`}>
-              <p className="whitespace-nowrap text-[12px] sm:text-[13px] font-medium text-[#00629B]">
-                {event.tag}
-              </p>
-            </div>
-          </Link>
-        ))}
+      <div className="event-photo">
+        <Image
+          src={event.cover}
+          width={900}
+          height={600}
+          alt=""
+          sizes={featured ? "(max-width: 960px) 90vw, 44vw" : "100px"}
+        />
       </div>
-      <div className="flex w-full items-center justify-between pt-2">
-        <Link
-          href="/events"
-          className={`${BORDER_BTN2} inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[15px] font-semibold text-[#0B1B2B] transition-colors hover:bg-[#EBF2F7]`}
-        >
-          View all &amp; past events
-          <ArrowRight size={16} weight="bold" aria-hidden="true" />
+      <div className="event-info">
+        <div className="event-byline">
+          <span>
+            {event.day} {event.month}
+          </span>
+          <span>{event.tag}</span>
+        </div>
+        <h3>{event.previewTitle}</h3>
+        <p>{event.description}</p>
+      </div>
+      <ArrowRight aria-hidden size={21} />
+    </Link>
+  );
+}
+
+export function LandingEvents() {
+  const [first, ...rest] = EVENTS;
+  return (
+    <section id="events" className="programme" data-land="events">
+      <div className="wrap">
+        <h2>Upcoming events</h2>
+        <p className="programme-intro">
+          Demo schedule only. These dates are examples for UWU students.
+        </p>
+        <div className="programme-list">
+          <EventLink event={first} featured />
+          <ul>
+            {rest.map((event) => (
+              <li key={event.slug}>
+                <EventLink event={event} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Link className="programme-link" href="/events">
+          View all &amp; past events{" "}
+          <ArrowRight size={18} weight="bold" aria-hidden />
         </Link>
       </div>
     </section>
