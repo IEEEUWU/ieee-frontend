@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CaretDown, Check } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
-import { LABEL_SM } from "@/components/sections/landing/styles";
+
 import { PendingCard } from "./section";
 import { UnitPeople, type MemberGroup } from "./people";
 
@@ -30,7 +29,6 @@ export function UnitExCom({
   currentSenior,
   currentJunior,
   terms,
-  brand,
 }: {
   /** Year of the session in office, e.g. "2026 / 2027". */
   currentLabel: string;
@@ -38,7 +36,6 @@ export function UnitExCom({
   currentSenior?: readonly MemberGroup[];
   currentJunior?: readonly MemberGroup[];
   terms: readonly ExComTerm[];
-  brand: string;
 }) {
   const [termId, setTermId] = useState<string>(CURRENT);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -59,6 +56,7 @@ export function UnitExCom({
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsDropdownOpen(false);
+        dropdownRef.current?.querySelector("button")?.focus();
       }
     }
 
@@ -70,7 +68,8 @@ export function UnitExCom({
     };
   }, [isDropdownOpen]);
 
-  const selectedTerm = termId === CURRENT ? null : terms.find((term) => term.id === termId);
+  const selectedTerm =
+    termId === CURRENT ? null : terms.find((term) => term.id === termId);
 
   const termOptions = [
     { id: CURRENT, label: currentLabel, badge: "Current", isCurrent: true },
@@ -100,111 +99,96 @@ export function UnitExCom({
     ...juniorGroups,
   ];
 
+  function focusOption(index: number) {
+    const options =
+      dropdownRef.current?.querySelectorAll<HTMLButtonElement>(
+        '[role="option"]',
+      );
+    if (options?.length)
+      options[(index + options.length) % options.length].focus();
+  }
+
+  useEffect(() => {
+    if (isDropdownOpen)
+      dropdownRef.current
+        ?.querySelector<HTMLButtonElement>('[aria-selected="true"]')
+        ?.focus();
+  }, [isDropdownOpen]);
+
   return (
-    <div className="flex w-full flex-col items-center gap-7">
+    <div className="roster">
       {terms.length > 0 ? (
-        <div className="flex flex-col items-center gap-2">
-          <span
-            id="excom-term-label"
-            className={`${LABEL_SM} text-[#8796A5]`}
+        <div className="term-row">
+          <span id="excom-term-label">Committee term</span>
+          <div
+            ref={dropdownRef}
+            className="term-picker"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget))
+                setIsDropdownOpen(false);
+            }}
           >
-            SELECT YEAR / TERM
-          </span>
-          <div ref={dropdownRef} className="relative">
             <button
               id="excom-term"
               type="button"
               aria-haspopup="listbox"
               aria-expanded={isDropdownOpen}
-              aria-labelledby="excom-term-label"
+              aria-controls={isDropdownOpen ? "term-options" : undefined}
+              aria-labelledby="excom-term-label excom-term"
+              onKeyDown={(event) => {
+                if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+                  event.preventDefault();
+                  setIsDropdownOpen(true);
+                }
+              }}
               onClick={() => setIsDropdownOpen((prev) => !prev)}
-              className="group flex min-w-62 items-center justify-between gap-3 rounded-2xl border border-[color:var(--unit-line)] bg-white p-1 pl-4 pr-1.5 text-[14px] font-semibold text-[#0B1B2B] transition-all hover:border-[color:var(--unit-brand)] focus:outline-none"
             >
-              <span className="flex items-center gap-2.5">
-                <span className="tracking-[-0.01em]">{activeOption.label}</span>
-                <span
-                  className={`rounded-lg px-2 py-0.5 text-[11px] font-semibold tracking-[0.02em] ${
-                    activeOption.isCurrent
-                      ? "bg-(--unit-tint) text-(--unit-ink)"
-                      : "bg-[#EEF2F6] text-[#4A5B6B]"
-                  }`}
-                >
-                  {activeOption.badge}
-                </span>
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F7F9FB] text-[#4A5B6B] transition-colors group-hover:bg-(--unit-tint) group-hover:text-(--unit-ink)">
-                <CaretDown
-                  size={14}
-                  weight="bold"
-                  aria-hidden="true"
-                  className={`transition-transform duration-200 ${
-                    isDropdownOpen ? "rotate-180 text-(--unit-ink)" : ""
-                  }`}
-                />
-              </span>
+              {activeOption.label} <span>{activeOption.badge}</span>
+              <CaretDown size={16} weight="bold" aria-hidden />
             </button>
-
-            <AnimatePresence>
-              {isDropdownOpen ? (
-                <motion.div
-                  role="listbox"
-                  aria-labelledby="excom-term-label"
-                  initial={{ opacity: 0, y: -6, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -4, scale: 0.98 }}
-                  transition={{ duration: 0.15, ease: "easeOut" }}
-                  className="absolute left-0 top-[calc(100%+8px)] z-30 flex w-full min-w-62 flex-col gap-1 rounded-2xl border border-[color:var(--unit-line)] bg-white p-1.5 shadow-[0_16px_36px_-8px_rgba(11,27,43,0.14),0_4px_12px_-2px_rgba(11,27,43,0.06)]"
-                >
-                  {termOptions.map((option) => {
-                    const isSelected = option.id === termId;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        role="option"
-                        aria-selected={isSelected}
-                        onClick={() => {
-                          setTermId(option.id);
-                          setIsDropdownOpen(false);
-                        }}
-                        className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-[14px] transition-colors ${
-                          isSelected
-                            ? "bg-(--unit-tint) font-semibold text-(--unit-ink)"
-                            : "font-medium text-[#0B1B2B] hover:bg-[#F7F9FB]"
-                        }`}
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <span>{option.label}</span>
-                          <span
-                            className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                              option.isCurrent
-                                ? "bg-white/90 text-(--unit-ink)"
-                                : "bg-[#EEF2F6] text-[#4A5B6B]"
-                            }`}
-                          >
-                            {option.badge}
-                          </span>
-                        </span>
-                        {isSelected ? (
-                          <Check
-                            size={15}
-                            weight="bold"
-                            aria-hidden="true"
-                            className="shrink-0 text-(--unit-brand)"
-                          />
-                        ) : null}
-                      </button>
-                    );
-                  })}
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            {isDropdownOpen && (
+              <div
+                id="term-options"
+                role="listbox"
+                aria-labelledby="excom-term-label"
+              >
+                {termOptions.map((option, index) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="option"
+                    tabIndex={-1}
+                    aria-selected={option.id === termId}
+                    onKeyDown={(event) => {
+                      const indices: Record<string, number> = {
+                        ArrowDown: index + 1,
+                        ArrowUp: index - 1,
+                        Home: 0,
+                        End: termOptions.length - 1,
+                      };
+                      if (event.key in indices) {
+                        event.preventDefault();
+                        focusOption(indices[event.key]);
+                      }
+                    }}
+                    onClick={() => {
+                      setTermId(option.id);
+                      setIsDropdownOpen(false);
+                      dropdownRef.current?.querySelector("button")?.focus();
+                    }}
+                  >
+                    {option.label} <span>{option.badge}</span>
+                    {option.id === termId && <Check size={16} aria-hidden />}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       ) : null}
 
       {displayedGroups.length > 0 ? (
-        <UnitPeople groups={displayedGroups} brand={brand} />
+        <UnitPeople groups={displayedGroups} />
       ) : (
         <PendingCard title="ROSTER PENDING">
           No committee members have been recorded for the selected term yet.

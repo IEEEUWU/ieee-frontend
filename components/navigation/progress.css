@@ -1,0 +1,37 @@
+@layer utilities {
+  /* ---- CSS-only scroll driven motion -----------------------------------
+     Progress is resolved by the compositor from the scroller, not by a
+     JavaScript listener. Transform and opacity only, so nothing reflows and
+     every layout ratio on the page holds still while the page moves. */
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Reading progress: one bar, zero JavaScript. */
+    @keyframes scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      transform-origin: left center;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* Everything above is opt-in and motion-gated. With reduced motion the
+     resting state is already the finished composition, so the page loses
+     nothing but the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-progress {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+

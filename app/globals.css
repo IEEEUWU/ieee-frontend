@@ -114,14 +114,6 @@
     text-wrap: pretty;
   }
 
-  /* ---- Landing page scope ---------------------------------------------
-     The landing page is a faithful rebuild of an externally designed
-     page. Its layout, type and colours are Tailwind utilities on the
-     sections themselves; only the overrides below stay here, because
-     text-wrap is not inherited and cannot be set from a root utility.
-     These rules win over the element rules above on specificity while
-     staying inside the base layer, so utilities (text-pretty, font
-     weights) still outrank them. `main.landing-page` is the hook. */
   .landing-page p {
     text-wrap: wrap;
   }
@@ -139,10 +131,6 @@
     scroll-padding-top: 0;
   }
 
-  /* The source paints the ground on <body> itself. */
-  body:has(.landing-page) {
-    background-color: #f7f9fb;
-  }
 
   ::selection {
     background-color: var(--color-primary);
@@ -180,6 +168,10 @@
     transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+
   .skip-link:focus {
     transform: translateY(1rem);
   }
@@ -209,41 +201,3 @@
   }
 
 }
-
-@layer utilities {
-  /* ---- CSS-only scroll driven motion -----------------------------------
-     Progress is resolved by the compositor from the scroller, not by a
-     JavaScript listener. Transform and opacity only, so nothing reflows and
-     every layout ratio on the page holds still while the page moves. */
-
-  @media (prefers-reduced-motion: no-preference) {
-    /* Reading progress: one bar, zero JavaScript. */
-    @keyframes scroll-progress {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
-    }
-
-    .scroll-progress {
-      transform-origin: left center;
-      animation: scroll-progress linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-
-  /* Everything above is opt-in and motion-gated. With reduced motion the
-     resting state is already the finished composition, so the page loses
-     nothing but the movement. */
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-progress {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  }
-}
-
-

@@ -1,8 +1,6 @@
-"use client";
-
 import type { CSSProperties } from "react";
 import { bodTermGroups, type Member } from "./data";
-import { SectionHeading } from "./heading";
+
 import { UnitExCom } from "@/components/sections/unit/excom";
 import { UnitPeople } from "@/components/sections/unit/people";
 import { INITIAL_BOD_TERMS, INITIAL_UNITS } from "@/lib/srs-data";
@@ -25,8 +23,10 @@ export function LandingCommittee() {
   const currentBodTerm = INITIAL_BOD_TERMS.find(
     (t) => t.unitId === "sb" && t.state === "current",
   );
-  const { seniorGroups: currentSeniorGroups, juniorGroups: currentJuniorGroups } =
-    bodTermGroups(currentBodTerm?.members ?? []);
+  const {
+    seniorGroups: currentSeniorGroups,
+    juniorGroups: currentJuniorGroups,
+  } = bodTermGroups(currentBodTerm?.members ?? []);
 
   const pastTerms = INITIAL_BOD_TERMS.filter(
     (t) => t.unitId === "sb" && t.state === "past",
@@ -40,7 +40,7 @@ export function LandingCommittee() {
     <section
       id="committee"
       data-land="committee"
-      className="flex w-full max-w-280 flex-col items-center gap-7 px-4 sm:px-6 md:px-10 pb-16 sm:pb-20 md:pb-30"
+      className="branch-committee"
       style={
         {
           "--unit-brand": "#00629B",
@@ -51,20 +51,22 @@ export function LandingCommittee() {
         } as CSSProperties
       }
     >
-      <SectionHeading center title="Executive committee" />
-      {advisors.length > 0 ? (
-        <UnitPeople
-          groups={[{ label: "BRANCH COUNSELOR & ADVISORS", rows: [advisors] }]}
-          brand="#00629B"
+      <div className="wrap">
+        <h2>Executive committee</h2>
+        {advisors.length > 0 ? (
+          <UnitPeople
+            groups={[
+              { label: "Branch counselor & advisors", rows: [advisors] },
+            ]}
+          />
+        ) : null}
+        <UnitExCom
+          currentLabel={currentBodTerm?.termLabel ?? "2025/2026"}
+          currentSenior={currentSeniorGroups}
+          currentJunior={currentJuniorGroups}
+          terms={pastTerms}
         />
-      ) : null}
-      <UnitExCom
-        currentLabel={currentBodTerm?.termLabel ?? "2025/2026"}
-        currentSenior={currentSeniorGroups}
-        currentJunior={currentJuniorGroups}
-        terms={pastTerms}
-        brand="#00629B"
-      />
+      </div>
     </section>
   );
 }

@@ -1,29 +1,29 @@
-import { LABEL_SM } from "./styles";
+import Script from "next/script";
+import Image from "next/image";
 
-/**
- * Two-column statement: a fixed label column and the branch description
- * taking the remaining width. Responsive: stacks on mobile screens.
- */
 export function LandingAbout() {
   return (
-    <section
-      id="about"
-      data-land="about"
-      className="flex w-full max-w-280 flex-col md:flex-row items-start gap-4 sm:gap-6 md:gap-16 px-4 sm:px-6 md:px-10 py-16 sm:py-20 md:py-30"
-    >
-      <div className="w-full md:w-60">
-        <p className={`${LABEL_SM} text-[#00629B]`}>
-          ABOUT THE BRANCH
-        </p>
+    <section id="about" className="about">
+      <div className="wrap">
+        <div>
+          <h2>About the branch</h2>
+          <p>
+            At the IEEE Student Branch of Uva Wellassa University, students
+            learn beyond the classroom, lead their own projects and connect with
+            engineers around the world.
+          </p>
+        </div>
+        <div className="lab" data-moment="picture-develops">
+          <Image
+            src="/photos/robotics-arm.jpg"
+            alt="Robotic arms on an automation lab bench"
+            width={1800}
+            height={1198}
+            sizes="(max-width:760px) 110vw, 64vw"
+          />
+        </div>
       </div>
-      <div className="flex-1">
-        <p className="text-[20px] sm:text-[26px] md:text-[32px] tracking-[-0.4px] md:tracking-[-0.6px] leading-[1.35] text-[#0B1B2B] text-pretty">
-          The IEEE Student Branch of Uva Wellassa University gives students a
-          platform to learn beyond the curriculum, lead real initiatives and
-          connect with a global network of professionals, all while advancing
-          technology for the benefit of humanity.
-        </p>
-      </div>
+      <Script type="module" src="/assets/moments/moments.js" />
     </section>
   );
 }

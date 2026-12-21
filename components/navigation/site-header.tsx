@@ -1,5 +1,7 @@
 "use client";
 
+import "./progress.css";
+
 import { useEffect, useState } from "react";
 import {
   AnimatePresence,

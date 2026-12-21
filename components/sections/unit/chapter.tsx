@@ -322,11 +322,10 @@ export function ChapterPage({
 
       {/* Committee — advisors and the Executive Committee as one people
           block, below the events this committee runs */}
-      <UnitSection id="committee" title="Committee" center>
+      <UnitSection id="committee" title="Committee">
         {advisors.length > 0 ? (
           <UnitPeople
-            groups={[{ label: "ADVISORS", rows: [advisors] }]}
-            brand={unit.colour.brand}
+            groups={[{ label: "Advisors", rows: [advisors] }]}
           />
         ) : (
           <PendingCard>
@@ -340,7 +339,6 @@ export function ChapterPage({
             currentSenior={currentSeniorGroups}
             currentJunior={currentJuniorGroups}
             terms={terms}
-            brand={unit.colour.brand}
           />
         ) : (
           <PendingCard>
